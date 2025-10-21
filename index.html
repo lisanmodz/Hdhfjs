@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LisanMods</title>
+  <title>AppHub - App Store Clone (Dark Mode)</title>
   <style>
     * {
       margin: 0;
@@ -149,6 +149,10 @@
       background: linear-gradient(135deg, #9a68e8, #7c4dff);
       transform: translateY(-2px);
       box-shadow: 0 6px 15px rgba(187, 134, 252, 0.4);
+    }
+
+    .download-btn:active {
+      transform: translateY(0);
     }
 
     /* Social Buttons */
@@ -341,6 +345,7 @@
       display: block;
       box-shadow: 0 4px 10px rgba(187, 134, 252, 0.3);
       transition: transform 0.3s ease;
+      object-fit: cover;
     }
 
     .profile-avatar:hover {
@@ -412,10 +417,6 @@
       100% { transform: scale(1); }
     }
 
-    .pulse {
-      animation: pulse 2s infinite;
-    }
-
     /* Home Page Apps Grid */
     .apps-grid {
       display: grid;
@@ -477,6 +478,7 @@
       border: none;
       color: #999;
       cursor: pointer;
+      font-size: 18px;
     }
 
     /* Toast Notification */
@@ -550,130 +552,6 @@
     .empty-state p {
       margin-bottom: 20px;
     }
-
-    /* File Upload */
-    .file-upload {
-      border: 2px dashed #555;
-      border-radius: 8px;
-      padding: 20px;
-      text-align: center;
-      margin-bottom: 15px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-    }
-
-    .file-upload:hover {
-      border-color: #bb86fc;
-      background: rgba(187, 134, 252, 0.05);
-    }
-
-    .file-upload-icon {
-      font-size: 40px;
-      margin-bottom: 10px;
-      color: #666;
-    }
-
-    .file-upload-text {
-      color: #999;
-      margin-bottom: 10px;
-    }
-
-    .file-info {
-      background: #2c2c2c;
-      padding: 10px;
-      border-radius: 5px;
-      margin-top: 10px;
-      font-size: 12px;
-      display: none;
-    }
-
-    .file-preview {
-      max-width: 100%;
-      max-height: 200px;
-      margin-top: 10px;
-      border-radius: 5px;
-      display: none;
-    }
-
-    /* Upload Method Toggle */
-    .upload-method-toggle {
-      display: flex;
-      background: #2c2c2c;
-      border-radius: 8px;
-      padding: 5px;
-      margin-bottom: 20px;
-    }
-
-    .upload-method {
-      flex: 1;
-      text-align: center;
-      padding: 10px;
-      cursor: pointer;
-      border-radius: 5px;
-      transition: all 0.3s ease;
-    }
-
-    .upload-method.active {
-      background: #bb86fc;
-      color: #121212;
-      font-weight: bold;
-    }
-
-    .upload-section {
-      display: none;
-    }
-
-    .upload-section.active {
-      display: block;
-      animation: fadeIn 0.3s ease;
-    }
-
-    /* Link Input */
-    .link-input-group {
-      display: flex;
-      gap: 10px;
-    }
-
-    .link-input-group input {
-      flex: 1;
-    }
-
-    .test-link-btn {
-      background: linear-gradient(135deg, #03dac6, #018786);
-      color: #121212;
-      border: none;
-      padding: 12px 15px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      white-space: nowrap;
-    }
-
-    .test-link-btn:hover {
-      background: linear-gradient(135deg, #018786, #016b6b);
-      transform: translateY(-2px);
-    }
-
-    .link-status {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 5px;
-      font-size: 12px;
-      display: none;
-    }
-
-    .link-status.success {
-      background: rgba(3, 218, 198, 0.1);
-      color: #03dac6;
-      border: 1px solid #03dac6;
-    }
-
-    .link-status.error {
-      background: rgba(207, 102, 121, 0.1);
-      color: #cf6679;
-      border: 1px solid #cf6679;
-    }
   </style>
 </head>
 <body>
@@ -687,12 +565,12 @@
 
   <div class="container">
     <div id="homePage" class="page active">
-      <h2 style="text-align: center; padding: 20px;">Welcome to AppHub! 📱</h2>
+      <h2 style="text-align: center; padding: 20px;">Welcome to AppHub!📱</h2>
       <div class="apps-grid" id="appsGrid">
         <!-- Apps will be dynamically added here -->
       </div>
       <div id="emptyState" class="empty-state" style="display: none;">
-        <div class="icon">📦</div>
+        <div class="icon">📱</div>
         <h3>No Apps Available</h3>
         <p>Upload your first app to get started!</p>
         <button class="submit-btn" onclick="showPage(event, 'uploadPage')" style="width: auto; padding: 10px 20px;">
@@ -704,97 +582,43 @@
     <div id="uploadPage" class="page">
       <div class="upload-form">
         <h2>Upload New App</h2>
-        
-        <!-- Upload Method Toggle -->
-        <div class="upload-method-toggle">
-          <div class="upload-method active" data-method="file" onclick="toggleUploadMethod('file')">
-            📁 File Upload
-          </div>
-          <div class="upload-method" data-method="link" onclick="toggleUploadMethod('link')">
-            🔗 Link Upload
-          </div>
-        </div>
-
         <form id="appUploadForm">
           <div class="form-group">
-            <label>App Name *</label>
+            <label>App Name</label>
             <input type="text" id="appName" required />
           </div>
           <div class="form-group">
-            <label>Developer Name *</label>
+            <label>Developer Name</label>
             <input type="text" id="devName" required />
           </div>
           <div class="form-group">
-            <label>Version *</label>
+            <label>Version</label>
             <input type="text" id="appVersion" placeholder="1.0" required />
           </div>
           <div class="form-group">
-            <label>Description *</label>
+            <label>Description</label>
             <textarea id="appDescription" required></textarea>
           </div>
-          
-          <!-- File Upload Section -->
-          <div id="fileUploadSection" class="upload-section active">
-            <div class="form-group">
-              <label>App Icon *</label>
-              <div class="file-upload" id="iconUpload">
-                <div class="file-upload-icon">📁</div>
-                <div class="file-upload-text">Click to upload app icon</div>
-                <input type="file" id="appIconFile" accept="image/*" style="display: none;" />
-              </div>
-              <div class="file-info" id="iconInfo"></div>
-              <img id="iconPreview" class="file-preview" />
-            </div>
-            
-            <div class="form-group">
-              <label>App File (APK/ZIP) *</label>
-              <div class="file-upload" id="fileUpload">
-                <div class="file-upload-icon">📦</div>
-                <div class="file-upload-text">Click to upload app file</div>
-                <input type="file" id="appFile" accept=".apk,.zip,.xapk" style="display: none;" />
-              </div>
-              <div class="file-info" id="fileInfo"></div>
-            </div>
-          </div>
-          
-          <!-- Link Upload Section -->
-          <div id="linkUploadSection" class="upload-section">
-            <div class="form-group">
-              <label>App Icon URL *</label>
-              <input type="url" id="appIconUrl" placeholder="https://example.com/icon.png" />
-              <small style="color: #999; font-size: 11px;">Direct link to icon image (e.g., from ImgBB, Imgur)</small>
-            </div>
-            
-            <div class="form-group">
-              <label>App Download Link *</label>
-              <div class="link-input-group">
-                <input type="url" id="appDownloadLink" placeholder="https://example.com/app.apk" />
-                <button type="button" class="test-link-btn" onclick="testDownloadLink()">Test</button>
-              </div>
-              <small style="color: #999; font-size: 11px;">Direct download link (MediaFire, Google Drive, Dropbox, etc.)</small>
-              <div id="linkStatus" class="link-status"></div>
-            </div>
-          </div>
-          
           <div class="form-group">
-            <label>Screenshots (Optional)</label>
-            <div class="file-upload" id="screenshotsUpload">
-              <div class="file-upload-icon">🖼️</div>
-              <div class="file-upload-text">Click to upload screenshots</div>
-              <input type="file" id="appScreenshots" multiple accept="image/*" style="display: none;" />
-            </div>
-            <div class="file-info" id="screenshotsInfo"></div>
-            <div id="screenshotsPreview" style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;"></div>
+            <label>App Icon URL</label>
+            <input type="url" id="appIcon" placeholder="https://example.com/icon.png" required />
           </div>
-          
           <div class="form-group">
-            <label>Upload Password *</label>
+            <label>Download Link (Direct APK/File Link)</label>
+            <input type="url" id="appDownload" placeholder="https://example.com/app.apk" required />
+          </div>
+          <div class="form-group">
+            <label>Screenshot URLs (comma separated)</label>
+            <input type="text" id="appScreenshots" placeholder="https://example.com/screenshot1.jpg, https://example.com/screenshot2.jpg" />
+          </div>
+          <div class="form-group">
+            <label>Upload Password</label>
             <div class="password-container">
               <input type="password" id="uploadPassword" required />
               <button type="button" class="toggle-password" onclick="togglePassword('uploadPassword')">👁️</button>
             </div>
           </div>
-          <button type="submit" class="submit-btn">📤 Upload App</button>
+          <button type="submit" class="submit-btn">Upload App</button>
         </form>
       </div>
     </div>
@@ -828,11 +652,11 @@
         </div>
         <div class="form-group">
           <label>Location</label>
-          <input type="text" value="BANGLADESH 🇧🇩" readonly />
+          <input type="text" value="BANGLADESH🇧🇩" readonly />
         </div>
 
         <div class="social-btns">
-          <a href="https://wa.me/?text=Check%20out%20AppHub" target="_blank" class="social-btn whatsapp">WhatsApp</a>
+          <a href="https://t.me/zhackerteam00" target="_blank" class="social-btn whatsapp">WhatsApp</a>
           <a href="https://www.instagram.com/lisan_mods" target="_blank" class="social-btn facebook">Instagram</a>
           <a href="https://t.me/zhackerteam00" target="_blank" class="social-btn telegram">Telegram</a>
         </div>
@@ -874,7 +698,7 @@
         <h3 style="margin: 20px 0;">Manage Apps</h3>
         <ul class="app-list" id="adminAppList"></ul>
         <div id="adminEmptyState" class="empty-state" style="display: none;">
-          <div class="icon">📦</div>
+          <div class="icon">📱</div>
           <h3>No Apps Available</h3>
           <p>Upload your first app to get started!</p>
         </div>
@@ -913,144 +737,36 @@
   </nav>
 
   <script>
-    // Data storage using variables (not localStorage as per requirements)
-    let apps = [];
-    let uploadedFiles = {};
-    let isAdminLoggedIn = false;
+    // Storage key
+    const STORAGE_KEY = 'apphub_apps';
     
+    // Load apps from localStorage
+    let apps = [];
+    
+    function loadApps() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          apps = JSON.parse(stored);
+        }
+      } catch (e) {
+        console.error('Error loading apps:', e);
+        apps = [];
+      }
+    }
+    
+    function saveApps() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
+      } catch (e) {
+        console.error('Error saving apps:', e);
+        showToast('Error saving data!');
+      }
+    }
+
+    let isAdminLoggedIn = false;
     const ADMIN_PASSWORD = "lisanmods";
     const UPLOAD_PASSWORD = "lisanmods";
-
-    // Convert file to base64 for storage
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.readAsDataURL(file);
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = error => reject(error);
-      });
-    }
-
-    // Toggle between file and link upload methods
-    function toggleUploadMethod(method) {
-      document.querySelectorAll('.upload-method').forEach(el => {
-        el.classList.remove('active');
-      });
-      document.querySelector(`.upload-method[data-method="${method}"]`).classList.add('active');
-      
-      document.querySelectorAll('.upload-section').forEach(el => {
-        el.classList.remove('active');
-      });
-      document.getElementById(`${method}UploadSection`).classList.add('active');
-      
-      // Update required fields based on method
-      const iconFile = document.getElementById('appIconFile');
-      const appFile = document.getElementById('appFile');
-      const iconUrl = document.getElementById('appIconUrl');
-      const downloadLink = document.getElementById('appDownloadLink');
-      
-      if (method === 'file') {
-        iconFile.required = true;
-        appFile.required = true;
-        iconUrl.required = false;
-        downloadLink.required = false;
-      } else {
-        iconFile.required = false;
-        appFile.required = false;
-        iconUrl.required = true;
-        downloadLink.required = true;
-      }
-    }
-
-    // Test download link
-    function testDownloadLink() {
-      const link = document.getElementById('appDownloadLink').value;
-      const statusDiv = document.getElementById('linkStatus');
-      
-      if (!link) {
-        showToast('Please enter a download link first');
-        return;
-      }
-      
-      statusDiv.style.display = 'block';
-      statusDiv.className = 'link-status success';
-      statusDiv.textContent = '✓ Link format looks good! Opening in new tab to test...';
-      
-      // Open link in new tab to test
-      setTimeout(() => {
-        window.open(link, '_blank');
-      }, 500);
-    }
-
-    // Set up file upload handlers
-    document.addEventListener('DOMContentLoaded', function() {
-      // Icon upload
-      document.getElementById('iconUpload').addEventListener('click', function() {
-        document.getElementById('appIconFile').click();
-      });
-      
-      document.getElementById('appIconFile').addEventListener('change', function(e) {
-        if (e.target.files.length > 0) {
-          const file = e.target.files[0];
-          document.getElementById('iconInfo').style.display = 'block';
-          document.getElementById('iconInfo').textContent = `Selected: ${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
-          
-          // Preview image
-          const reader = new FileReader();
-          reader.onload = function(event) {
-            document.getElementById('iconPreview').src = event.target.result;
-            document.getElementById('iconPreview').style.display = 'block';
-          };
-          reader.readAsDataURL(file);
-        }
-      });
-      
-      // File upload
-      document.getElementById('fileUpload').addEventListener('click', function() {
-        document.getElementById('appFile').click();
-      });
-      
-      document.getElementById('appFile').addEventListener('change', function(e) {
-        if (e.target.files.length > 0) {
-          const file = e.target.files[0];
-          document.getElementById('fileInfo').style.display = 'block';
-          document.getElementById('fileInfo').textContent = `Selected: ${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
-        }
-      });
-      
-      // Screenshots upload
-      document.getElementById('screenshotsUpload').addEventListener('click', function() {
-        document.getElementById('appScreenshots').click();
-      });
-      
-      document.getElementById('appScreenshots').addEventListener('change', function(e) {
-        if (e.target.files.length > 0) {
-          document.getElementById('screenshotsInfo').style.display = 'block';
-          document.getElementById('screenshotsInfo').textContent = `Selected: ${e.target.files.length} file(s)`;
-          
-          // Preview screenshots
-          const previewContainer = document.getElementById('screenshotsPreview');
-          previewContainer.innerHTML = '';
-          
-          Array.from(e.target.files).forEach(file => {
-            const reader = new FileReader();
-            reader.onload = function(event) {
-              const img = document.createElement('img');
-              img.src = event.target.result;
-              img.style.maxWidth = '100px';
-              img.style.maxHeight = '150px';
-              img.style.borderRadius = '5px';
-              img.style.boxShadow = '0 2px 5px rgba(0,0,0,0.3)';
-              previewContainer.appendChild(img);
-            };
-            reader.readAsDataURL(file);
-          });
-        }
-      });
-      
-      updateStats();
-      updateAppsGrid();
-    });
 
     function showPage(event, pageId) {
       document.querySelectorAll(".page").forEach((page) => {
@@ -1096,14 +812,11 @@
           
           appItem.innerHTML = `
             ${app.icon ? 
-              `<img src="${app.icon}" class="app-grid-icon" alt="${app.name}" onerror="this.style.background='linear-gradient(135deg, #a4c639, #6a8e1e)'; this.src='';" />` : 
-              `<div class="app-grid-icon" style="background: linear-gradient(135deg, #a4c639, #6a8e1e); display: flex; align-items: center; justify-content: center; color: white; font-size: 24px;">📱</div>`
+              `<img src="${app.icon}" class="app-grid-icon" alt="${app.name}" onerror="this.style.display='none'" />` : 
+              `<div class="app-grid-icon" style="background: linear-gradient(135deg, #a4c639, #6a8e1e);"></div>`
             }
             <div class="app-grid-name">${app.name}</div>
             <div class="app-grid-developer">by ${app.developer}</div>
-            <div style="font-size: 11px; color: #666; margin-top: 5px;">
-              ${app.uploadMethod === 'link' ? '🔗' : '📁'} ${app.downloads} downloads
-            </div>
           `;
           
           grid.appendChild(appItem);
@@ -1117,44 +830,34 @@
       
       detailCard.innerHTML = `
         ${app.icon ? 
-          `<img src="${app.icon}" class="app-icon" alt="${app.name}" onerror="this.style.background='linear-gradient(135deg, #a4c639, #6a8e1e)'; this.src='';" />` : 
-          `<div class="app-icon" style="background: linear-gradient(135deg, #a4c639, #6a8e1e); display: flex; align-items: center; justify-content: center; color: white; font-size: 48px;">📱</div>`
+          `<img src="${app.icon}" class="app-icon" alt="${app.name}" onerror="this.style.display='none'" />` : 
+          `<div class="app-icon" style="background: linear-gradient(135deg, #a4c639, #6a8e1e);"></div>`
         }
         <div class="app-title">${app.name}</div>
         <div class="app-author">by ${app.developer}</div>
         <div class="app-stats">
-          <div>📥 ${app.downloads}</div>
+          <div>${app.downloads} Downloads</div>
           <div>v${app.version}</div>
-          <div>⭐ ${app.rating}</div>
+          <div>${app.rating} ⭐</div>
         </div>
-        <p style="text-align: center; margin-bottom: 15px; color: #ccc;">${app.description}</p>
+        <p style="text-align: center; margin-bottom: 15px;">${app.description}</p>
         
         ${app.screenshots && app.screenshots.length > 0 ? `
           <div class="app-screenshots">
-            ${app.screenshots.map(url => `<img src="${url}" class="screenshot" alt="App Screenshot">`).join('')}
+            ${app.screenshots.map(url => `<img src="${url}" class="screenshot" alt="App Screenshot" onerror="this.style.display='none'">`).join('')}
           </div>
         ` : ''}
         
-        <button class="download-btn" onclick="downloadApp(${index})" id="downloadBtn${index}">
-          📥 Download App
-        </button>
+        <button class="download-btn" onclick="downloadApp(${index})" id="downloadBtn${index}">Download App</button>
         <div class="download-progress" id="downloadProgress${index}">
           <div class="download-progress-bar" id="downloadProgressBar${index}"></div>
         </div>
-        
-        <div style="text-align: center; margin: 15px 0; color: #666; font-size: 12px;">
-          Upload Method: ${app.uploadMethod === 'link' ? '🔗 Link' : '📁 File'} • 
-          Uploaded: ${new Date(app.uploadDate).toLocaleDateString()}
-        </div>
-        
         <div class="social-btns">
-          <a href="https://wa.me/?text=Check%20out%20${encodeURIComponent(app.name)}%20on%20AppHub!" target="_blank" class="social-btn whatsapp">Share on WhatsApp</a>
-          <a href="https://www.facebook.com/sharer/sharer.php?u=https://apphub.com" target="_blank" class="social-btn facebook">Share on Facebook</a>
-          <a href="https://t.me/share/url?url=https://apphub.com&text=Check%20out%20${encodeURIComponent(app.name)}!" target="_blank" class="social-btn telegram">Share on Telegram</a>
+          <a href="https://wa.me/?text=Check out ${encodeURIComponent(app.name)} on AppHub!" target="_blank" class="social-btn whatsapp">Share on WhatsApp</a>
+          <a href="https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}" target="_blank" class="social-btn facebook">Share on Facebook</a>
+          <a href="https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=Check out ${encodeURIComponent(app.name)} on AppHub!" target="_blank" class="social-btn telegram">Share on Telegram</a>
         </div>
-        <button class="submit-btn" onclick="showPage(event, 'homePage')" style="background: linear-gradient(135deg, #666, #444); margin-top: 10px;">
-          ← Back to Home
-        </button>
+        <button class="submit-btn" onclick="showPage(event, 'homePage')" style="background: linear-gradient(135deg, #666, #444);">Back to Home</button>
       `;
       
       showPage(event, "appDetailPage");
@@ -1166,25 +869,15 @@
       const progressContainer = document.getElementById(`downloadProgress${index}`);
       const downloadBtn = document.getElementById(`downloadBtn${index}`);
       
+      if (!app.downloadLink || app.downloadLink === '') {
+        showToast('Download link not available!');
+        return;
+      }
+      
       // Show progress bar
       progressContainer.style.display = 'block';
       downloadBtn.disabled = true;
-      downloadBtn.textContent = '⏳ Preparing Download...';
-      
-      // Start download immediately for better global accessibility
-      if (app.uploadMethod === 'link' && app.downloadLink) {
-        // Link upload method - use multiple fallback methods for global access
-        initiateExternalDownload(app.downloadLink, app.name);
-      } else if (app.uploadMethod === 'file' && app.fileId && uploadedFiles[app.fileId]) {
-        // File upload method - download from stored data
-        triggerDirectDownload(uploadedFiles[app.fileId].data, uploadedFiles[app.fileId].name);
-      } else {
-        showToast('⚠️ Download link not available');
-        progressContainer.style.display = 'none';
-        downloadBtn.disabled = false;
-        downloadBtn.textContent = '📥 Download App';
-        return;
-      }
+      downloadBtn.textContent = 'Downloading...';
       
       // Simulate download progress
       let progress = 0;
@@ -1196,250 +889,94 @@
           
           // Update app downloads
           apps[index].downloads++;
+          saveApps();
           
           // Show success animation
           downloadBtn.classList.add('download-success');
-          downloadBtn.textContent = '✓ Download Started!';
-          downloadBtn.style.background = 'linear-gradient(135deg, #03dac6, #018786)';
+          downloadBtn.textContent = 'Downloaded!';
           
           setTimeout(() => {
             downloadBtn.classList.remove('download-success');
             downloadBtn.disabled = false;
-            downloadBtn.textContent = '📥 Download Again';
-            downloadBtn.style.background = 'linear-gradient(135deg, #bb86fc, #9a68e8)';
+            downloadBtn.textContent = 'Download Again';
           }, 2000);
           
           // Show success message
-          showToast(`✓ Download initiated for ${app.name}!`);
+          showToast(`Downloading ${app.name}...`);
           
           // Hide progress bar after a moment
           setTimeout(() => {
             progressContainer.style.display = 'none';
-          }, 3000);
+          }, 2000);
+          
+          // Trigger direct download
+          setTimeout(() => {
+            triggerDownload(app.downloadLink, app.name);
+          }, 500);
           
           updateStats();
-          updateAppsGrid();
         }
         progressBar.style.width = `${progress}%`;
       }, 150);
     }
 
-    // Function to initiate external download with multiple fallback methods
-    function initiateExternalDownload(url, appName) {
+    // Function to trigger direct download
+    function triggerDownload(url, filename) {
       try {
-        // Method 1: Try opening in new tab (works globally)
-        const newWindow = window.open(url, '_blank');
-        
-        // Method 2: Fallback - create invisible iframe (for direct downloads)
-        if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
-          // Popup blocked, use iframe method
-          const iframe = document.createElement('iframe');
-          iframe.style.display = 'none';
-          iframe.src = url;
-          document.body.appendChild(iframe);
-          
-          // Remove iframe after 5 seconds
-          setTimeout(() => {
-            document.body.removeChild(iframe);
-          }, 5000);
-        }
-        
-        // Method 3: Additional fallback - create download link and click
-        setTimeout(() => {
-          const a = document.createElement('a');
-          a.href = url;
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-          a.download = appName || 'download';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        }, 100);
-        
-      } catch (error) {
-        console.error('Download error:', error);
-        // Final fallback - direct navigation
-        window.location.href = url;
-      }
-    }
-
-    // Function to trigger direct download for file uploads
-    function triggerDirectDownload(dataUrl, filename) {
-      try {
-        // Method 1: Standard download attribute
+        // Create a temporary anchor element
         const a = document.createElement('a');
-        a.href = dataUrl;
-        a.download = filename || 'app_download';
-        a.style.display = 'none';
+        a.href = url;
+        a.download = filename || 'download';
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        
+        // Append to the body, click, and remove
         document.body.appendChild(a);
         a.click();
+        document.body.removeChild(a);
         
-        // Clean up
-        setTimeout(() => {
-          document.body.removeChild(a);
-          // Revoke object URL if it was created
-          if (dataUrl.startsWith('blob:')) {
-            URL.revokeObjectURL(dataUrl);
-          }
-        }, 100);
-        
-      } catch (error) {
-        console.error('Direct download error:', error);
-        
-        // Fallback: Open in new tab
-        try {
-          const newWindow = window.open();
-          if (newWindow) {
-            newWindow.document.write(`
-              <html>
-                <head><title>Download ${filename}</title></head>
-                <body style="margin:0; padding:20px; font-family: sans-serif; background: #121212; color: #e0e0e0;">
-                  <h2>Download Ready</h2>
-                  <p>Click the button below to download your file:</p>
-                  <a href="${dataUrl}" download="${filename}" style="display: inline-block; padding: 15px 30px; background: #bb86fc; color: #121212; text-decoration: none; border-radius: 8px; font-weight: bold;">
-                    📥 Download ${filename}
-                  </a>
-                  <p style="margin-top: 20px; font-size: 12px; color: #999;">
-                    If download doesn't start automatically, click the button above.
-                  </p>
-                </body>
-              </html>
-            `);
-            newWindow.document.close();
-          } else {
-            showToast('⚠️ Please allow popups for downloads');
-          }
-        } catch (fallbackError) {
-          console.error('Fallback download error:', fallbackError);
-          showToast('⚠️ Download error. Please try again.');
-        }
+        showToast('Download started! Check your browser downloads.');
+      } catch (e) {
+        console.error('Download error:', e);
+        // Fallback: open in new tab
+        window.open(url, '_blank');
+        showToast('Opening download link...');
       }
     }
 
-    document.getElementById("appUploadForm").addEventListener("submit", async function (e) {
+    document.getElementById("appUploadForm").addEventListener("submit", function (e) {
       e.preventDefault();
 
       const password = document.getElementById("uploadPassword").value;
 
       if (password !== UPLOAD_PASSWORD) {
-        showToast("❌ Incorrect upload password!");
+        showToast("Incorrect upload password!");
         return;
       }
 
-      // Determine upload method
-      const isFileUpload = document.querySelector('.upload-method[data-method="file"]').classList.contains('active');
-      
-      try {
-        let iconData = '';
-        let fileId = null;
-        let downloadLink = null;
-        
-        if (isFileUpload) {
-          // File upload method
-          const iconFile = document.getElementById('appIconFile').files[0];
-          const appFile = document.getElementById('appFile').files[0];
+      const screenshotUrls = document.getElementById("appScreenshots").value;
+      const screenshots = screenshotUrls ? screenshotUrls.split(',').map(url => url.trim()) : [];
 
-          if (!iconFile || !appFile) {
-            showToast("❌ Please select both an icon and an app file!");
-            return;
-          }
+      const newApp = {
+        name: document.getElementById("appName").value,
+        developer: document.getElementById("devName").value,
+        version: document.getElementById("appVersion").value,
+        description: document.getElementById("appDescription").value,
+        icon: document.getElementById("appIcon").value,
+        downloadLink: document.getElementById("appDownload").value,
+        screenshots: screenshots,
+        downloads: 0,
+        rating: 4.5,
+      };
 
-          showToast("⏳ Processing files...");
-
-          // Convert files to base64
-          iconData = await fileToBase64(iconFile);
-          const appData = await fileToBase64(appFile);
-          
-          // Generate unique ID for file
-          fileId = 'file_' + Date.now();
-
-          // Store file
-          uploadedFiles[fileId] = {
-            data: appData,
-            type: appFile.type,
-            name: appFile.name
-          };
-        } else {
-          // Link upload method
-          const iconUrl = document.getElementById('appIconUrl').value;
-          downloadLink = document.getElementById('appDownloadLink').value;
-
-          if (!iconUrl || !downloadLink) {
-            showToast("❌ Please enter both icon URL and download link!");
-            return;
-          }
-
-          // Validate URLs
-          try {
-            new URL(iconUrl);
-            new URL(downloadLink);
-          } catch (err) {
-            showToast("❌ Please enter valid URLs!");
-            return;
-          }
-
-          iconData = iconUrl;
-        }
-
-        // Process screenshots
-        const screenshotFiles = document.getElementById('appScreenshots').files;
-        const screenshotData = [];
-        
-        if (screenshotFiles.length > 0) {
-          showToast("⏳ Processing screenshots...");
-          for (let i = 0; i < screenshotFiles.length; i++) {
-            const data = await fileToBase64(screenshotFiles[i]);
-            screenshotData.push(data);
-            
-            const id = 'screenshot_' + Date.now() + '_' + i;
-            uploadedFiles[id] = {
-              data: data,
-              type: screenshotFiles[i].type,
-              name: screenshotFiles[i].name
-            };
-          }
-        }
-
-        const newApp = {
-          id: 'app_' + Date.now(),
-          name: document.getElementById("appName").value,
-          developer: document.getElementById("devName").value,
-          version: document.getElementById("appVersion").value,
-          description: document.getElementById("appDescription").value,
-          icon: iconData,
-          fileId: fileId,
-          downloadLink: downloadLink,
-          screenshots: screenshotData,
-          downloads: 0,
-          rating: (Math.random() * 2 + 3).toFixed(1), // Random rating between 3.0-5.0
-          uploadDate: new Date().toISOString(),
-          uploadMethod: isFileUpload ? 'file' : 'link'
-        };
-
-        apps.push(newApp);
-        
-        showToast("✓ App uploaded successfully!");
-        this.reset();
-        
-        // Reset file previews
-        document.getElementById('iconPreview').style.display = 'none';
-        document.getElementById('iconInfo').style.display = 'none';
-        document.getElementById('fileInfo').style.display = 'none';
-        document.getElementById('screenshotsInfo').style.display = 'none';
-        document.getElementById('screenshotsPreview').innerHTML = '';
-        document.getElementById('linkStatus').style.display = 'none';
-        
-        updateStats();
-        updateAdminAppList();
-        updateAppsGrid();
-        
-        setTimeout(() => {
-          showPage(e, 'homePage');
-        }, 1500);
-      } catch (error) {
-        console.error('Error uploading app:', error);
-        showToast("❌ Error uploading app. Please try again.");
-      }
+      apps.push(newApp);
+      saveApps();
+      showToast("App uploaded successfully!");
+      this.reset();
+      updateStats();
+      updateAdminAppList();
+      updateAppsGrid();
+      showPage(e, 'homePage');
     });
 
     document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
@@ -1453,9 +990,9 @@
         document.getElementById("adminPanel").style.display = "block";
         updateAdminAppList();
         updateStats();
-        showToast("✓ Admin login successful!");
+        showToast("Admin Login successful!");
       } else {
-        showToast("❌ Incorrect password!");
+        showToast("Incorrect password!");
       }
 
       this.reset();
@@ -1487,23 +1024,17 @@
       isAdminLoggedIn = false;
       document.getElementById("adminLogin").style.display = "block";
       document.getElementById("adminPanel").style.display = "none";
-      showToast("✓ Logged out successfully!");
+      showToast("Logged out successfully!");
     };
 
     window.deleteApp = function (index) {
-      if (confirm(`Are you sure you want to delete "${apps[index].name}"?`)) {
-        const app = apps[index];
-        
-        // Remove associated files from storage
-        if (app.fileId) delete uploadedFiles[app.fileId];
-        
-        // Remove the app
+      if (confirm(`Delete the app: ${apps[index].name}?`)) {
         apps.splice(index, 1);
-        
+        saveApps();
         updateAdminAppList();
         updateStats();
         updateAppsGrid();
-        showToast("✓ App deleted successfully!");
+        showToast("App deleted successfully!");
       }
     };
 
@@ -1526,10 +1057,9 @@
             <div>
               <strong>${app.name}</strong>
               <div style="font-size: 12px; color: #999;">by ${app.developer} • v${app.version}</div>
-              <div style="font-size: 12px; color: #666;">${app.downloads} downloads • ${app.uploadMethod === 'file' ? '📁 File' : '🔗 Link'}</div>
-              <div style="font-size: 10px; color: #555;">Uploaded: ${new Date(app.uploadDate).toLocaleDateString()}</div>
+              <div style="font-size: 12px; color: #666;">${app.downloads} downloads</div>
             </div>
-            <button class="delete-btn" onclick="deleteApp(${index})">🗑️ Delete</button>
+            <button class="delete-btn" onclick="deleteApp(${index})">Delete</button>
           `;
           list.appendChild(li);
         });
@@ -1539,7 +1069,7 @@
     function updateStats() {
       const totalApps = apps.length;
       const totalDownloads = apps.reduce((sum, app) => sum + app.downloads, 0);
-      const totalRatingSum = apps.reduce((sum, app) => sum + parseFloat(app.rating), 0);
+      const totalRatingSum = apps.reduce((sum, app) => sum + app.rating, 0);
       const avgRating = totalApps > 0 ? (totalRatingSum / totalApps).toFixed(1) : "0.0";
 
       document.getElementById("totalApps").textContent = totalApps;
@@ -1551,6 +1081,13 @@
         document.getElementById("adminTotalDownloads").textContent = totalDownloads;
       }
     }
+
+    // Initialize app on load
+    document.addEventListener("DOMContentLoaded", () => {
+      loadApps();
+      updateStats();
+      updateAppsGrid();
+    });
   </script>
 </body>
 </html>
